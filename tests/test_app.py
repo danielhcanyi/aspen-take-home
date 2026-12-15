@@ -91,3 +91,28 @@ def test_bill_is_computed_and_saved_on_submit(client):
 
     page = client.get("/visits/1").data
     assert b"CHAS Subsidy" in page and b"(23.98)" in page
+
+
+def test_hsg_medication_subsidy_uses_sdl_and_maf_rates(client):
+    client.post(
+        "/visits",
+        data=form(
+            patient_dob="1940-01-01",
+            patient_chas_tier="none",
+            **{
+                "medications-1-name": "B",
+                "medications-1-in_hsg_list": "on",
+                "medications-1-sdl_maf": "maf",
+                "medications-1-price": "20",
+            },
+        ),
+    )
+    from app.db import get_db
+
+    with client.application.app_context():
+        bill = get_db().execute("SELECT * FROM fct_bill").fetchone()
+    # PG with no CHAS tier: SDL 0.875, MAF 0
+    assert bill["hsg_medication_subsidy_rate_sdl"] == 0.875
+    assert bill["hsg_medication_subsidy_rate_maf"] == 0
+    assert bill["hsg_medication_subsidy"] == pytest.approx(10 * 0.875)
+    assert bill["hsg_medication_gst_absorbtion"] == pytest.approx(30 * 0.09)

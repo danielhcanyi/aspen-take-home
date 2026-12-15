@@ -50,6 +50,8 @@ CREATE TABLE IF NOT EXISTS fct_bill (
     remaining_medisave_complex_this_year NUMERIC,
     max_chas_or_hsg_non_medication_subsidy NUMERIC,
     chas_subsidy_used_in_bill NUMERIC,
+    hsg_medication_subsidy_rate_sdl NUMERIC,
+    hsg_medication_subsidy_rate_maf NUMERIC,
     hsg_medication_subsidy NUMERIC,
     hsg_medication_gst_absorbtion NUMERIC,
     hsg_non_medication_subsidy_used_in_bill NUMERIC,
