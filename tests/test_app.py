@@ -21,7 +21,7 @@ def form(**overrides):
         "patient_remaining_medisave_complex_this_year": "700",
         "patient_remaining_flexi_medisave_this_year": "400",
         "patient_remaining_chas_subsidy_this_year": "300",
-        "patient_remaining_hsg_subsidy_this_year": "200",
+        "patient_remaining_hsg_subsidy_svc_other_meds_this_year": "200",
         "visit_date": "2026-01-15",
         "gst_rate_as_of_visit": "9",
         "services-0-type": "consultation_chronic_cdmp",

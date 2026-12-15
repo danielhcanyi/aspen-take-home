@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS fct_visit (
     patient_remaining_medisave_complex_this_year NUMERIC,
     patient_remaining_flexi_medisave_this_year NUMERIC,
     patient_remaining_chas_subsidy_this_year NUMERIC,
-    patient_remaining_hsg_subsidy_this_year NUMERIC,
+    patient_remaining_hsg_subsidy_svc_other_meds_this_year NUMERIC,
     visit_date DATE NOT NULL,
     gst_rate_as_of_visit NUMERIC
 );
