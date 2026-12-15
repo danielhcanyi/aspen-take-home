@@ -9,6 +9,12 @@ docker logs -f visit-app
 docker rm -f visit-app   # stop
 ```
 
+## AI Use Disclosure
+Prompts and searches found in `docs/ai_disclosure/`.
+I had built the entire project through vibe-coding and spent the whole time researching and writing the specs.
+
+## Billing logic
+The high-level logic is found in `docs/bill_logic.md` and the fuller specs are found in my prompts 04 and 05 in `docs/ai_disclosure/claude_sonnet_5_5_agent/`
 ## Test
 ```bash
 ./run_tests.sh      # builds the image and runs `pytest -q` inside the container
