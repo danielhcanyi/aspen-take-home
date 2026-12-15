@@ -17,6 +17,9 @@ def _migrate(conn):
         conn.execute("ALTER TABLE fct_visit RENAME COLUMN visit_date TO visit_datetime")
     if "medication_price" not in _columns(conn, "fct_visit_medication"):
         conn.execute("ALTER TABLE fct_visit_medication ADD COLUMN medication_price NUMERIC")
+    for col in ("hsg_medication_subsidy_rate_sdl", "hsg_medication_subsidy_rate_maf"):
+        if col not in _columns(conn, "fct_bill"):
+            conn.execute(f"ALTER TABLE fct_bill ADD COLUMN {col} NUMERIC")
 
 
 def init_db(path):

@@ -27,6 +27,18 @@ def _max_subsidy(chronic, complex_chronic, card, chas_tier):
     return table.get(card) if card else table.get(chas_tier, 0)
 
 
+def _medication_rates(card, chas_tier):
+    """Return (sdl_rate, maf_rate) for Healthier SG medication subsidy."""
+    blue_or_orange = chas_tier in ("blue", "orange")
+    if card == "PG":
+        return 0.875, 0.875 if blue_or_orange else 0
+    if card == "MG":
+        return 0.8125, 0.8125 if blue_or_orange else 0
+    if blue_or_orange:
+        return 0.75, 0.75
+    return 0.5, 0
+
+
 def _used_today(db, table_column, bill):
     row = db.execute(
         f"SELECT COALESCE(SUM({table_column}), 0) FROM fct_bill "
@@ -99,18 +111,25 @@ def create_bill(db, visit_id):
         bill["remaining_chas_subsidy_this_year"],
         services_after_gst,
     )
-    bill["hsg_medication_subsidy"] = (
-        sum(
+    sdl_rate, maf_rate = _medication_rates(bill["generation_card"], bill["chas_tier"])
+    bill["hsg_medication_subsidy_rate_sdl"] = sdl_rate
+    bill["hsg_medication_subsidy_rate_maf"] = maf_rate
+
+    def hsg_list_total(sdl_maf=None):
+        return sum(
             m["medication_price"]
             for m in meds
             if m["medication_is_in_healthier_sg_medication_list"]
-            and m["medication_sdl_maf"] == "sdl"
+            and (sdl_maf is None or m["medication_sdl_maf"] == sdl_maf)
         )
+
+    bill["hsg_medication_subsidy"] = (
+        hsg_list_total("sdl") * sdl_rate + hsg_list_total("maf") * maf_rate
         if hsg_chronic
         else 0
     )
-    bill["hsg_medication_gst_absorbtion"] = bill["hsg_medication_subsidy"] * (
-        visit["gst_rate_as_of_visit"] / 100
+    bill["hsg_medication_gst_absorbtion"] = (
+        hsg_list_total() * (visit["gst_rate_as_of_visit"] / 100) if hsg_chronic else 0
     )
     bill["hsg_non_medication_subsidy_used_in_bill"] = (
         min(
