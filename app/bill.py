@@ -134,6 +134,7 @@ def create_bill(db, visit_id):
         - bill["hsg_medication_subsidy"]
         - bill["hsg_medication_gst_absorbtion"]
         - bill["hsg_non_medication_subsidy_used_in_bill"]
+        - bill["vaccination_subsidy"]
     )
     bill["net_payable_before_medisave"] = net
     medisave_cap = (
