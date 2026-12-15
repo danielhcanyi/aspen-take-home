@@ -1,9 +1,9 @@
 import re
-from datetime import date
+from datetime import date, datetime
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 
-from .bill import compute_bill
+from .bill import create_bill, get_bill_view
 from .db import get_db
 
 bp = Blueprint("main", __name__)
@@ -14,8 +14,11 @@ YES_NO_OPTIONS = [("yes", "Yes"), ("no", "No")]
 SERVICE_TYPE_OPTIONS = [
     ("vaccination", "Vaccination"),
     ("consultation_acute", "Consultation, acute"),
-    ("consultation_chronic_non_cdmp", "Consultation, chronic Non-CDMP"),
-    ("consultation_chronic_cdmp", "Consultation, chronic CDMP"),
+    ("consultation_chronic", "Consultation, chronic"),
+    (
+        "consultation_complication_from_chronic_condition",
+        "Consultation, complication from chronic condition",
+    ),
 ]
 SDL_MAF_OPTIONS = [("sdl", "SDL"), ("maf", "MAF"), ("neither", "Neither")]
 
@@ -38,7 +41,7 @@ def label_filter(value, options_name):
 @bp.route("/")
 def home():
     visits = get_db().execute(
-        "SELECT id, patient_name, visit_date FROM fct_visit ORDER BY visit_date DESC, id DESC"
+        "SELECT id, patient_name, visit_datetime FROM fct_visit ORDER BY visit_datetime DESC, id DESC"
     ).fetchall()
     return render_template("home.html", visits=visits)
 
@@ -88,6 +91,14 @@ def _date(raw, label, errors):
         return None
 
 
+def _datetime(raw, label, errors):
+    try:
+        return datetime.fromisoformat((raw or "").strip()).isoformat(sep=" ")
+    except ValueError:
+        errors.append(f"{label} must be a valid date and time.")
+        return None
+
+
 def _choice(raw, options, label, errors):
     if raw not in dict(options):
         errors.append(f"{label} is invalid.")
@@ -111,7 +122,7 @@ def create_visit():
         "patient_hsg_enroled": _choice(
             f.get("patient_hsg_enroled"), YES_NO_OPTIONS, "HSG enrolment", errors
         ),
-        "visit_date": _date(f.get("visit_date"), "Visit date", errors),
+        "visit_datetime": _datetime(f.get("visit_datetime"), "Visit date and time", errors),
     }
     for field, label in [
         ("patient_remaining_medisave_non_complex_this_year", "Remaining Medisave non-complex"),
@@ -207,6 +218,7 @@ def create_visit():
                 for m in medications
             ],
         )
+        create_bill(db, visit_id)
     flash("Visit saved successfully.", "success")
     return redirect(url_for("main.home"))
 
@@ -223,7 +235,7 @@ def visit_detail(visit_id):
     medications = db.execute(
         "SELECT * FROM fct_visit_medication WHERE visit_id = ? ORDER BY id", (visit_id,)
     ).fetchall()
-    bill = compute_bill(visit, services, medications)
+    bill = get_bill_view(db, visit, services, medications)
     return render_template(
         "visit_detail.html", visit=visit, services=services, medications=medications, bill=bill
     )

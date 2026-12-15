@@ -20,7 +20,7 @@
 
 <h2>Visit details</h2>
 <table>
-  <tr><td>Visit date</td><td>{{ visit.visit_date }}</td></tr>
+  <tr><td>Visit date and time</td><td>{{ visit.visit_datetime }}</td></tr>
   <tr><td>GST rate as of visit</td><td>{{ visit.gst_rate_as_of_visit }}</td></tr>
 </table>
 <h3>Services</h3>
@@ -40,15 +40,16 @@
 
 <h2>Bill</h2>
 <table>
-  <tr><td>Non-CDMP Consultation, investigation, other services</td><td class="amt">{{ money(bill.non_cdmp_fee_1) }}</td></tr>
-  <tr><td>Non-CDMP Consultation, investigation, other services</td><td class="amt">{{ money(bill.non_cdmp_fee_2) }}</td></tr>
+  <tr><td>Vaccination</td><td class="amt">{{ money(bill.vaccination_fee) }}</td></tr>
+  <tr><td>CDMP Consultation, investigation, other services</td><td class="amt">{{ money(bill.cdmp_fee) }}</td></tr>
+  <tr><td>Non-CDMP Consultation, investigation, other services</td><td class="amt">{{ money(bill.non_cdmp_fee) }}</td></tr>
   <tr class="section"><td>Medications on Healthier SG Medication SDL Subsidy List</td><td></td></tr>
   {% for m in bill.healthier_sg_medications %}<tr><td>{{ m.name }}</td><td class="amt">{{ money(m.price) }}</td></tr>{% endfor %}
   <tr class="section"><td>Medications not on Healthier SG Medication SDL Subsidy List</td><td></td></tr>
   {% for m in bill.other_medications %}<tr><td>{{ m.name }}</td><td class="amt">{{ money(m.price) }}</td></tr>{% endfor %}
   <tr><td>Total Bill (after GST)</td><td class="amt">{{ money(bill.total_bill_after_gst) }}</td></tr>
   <tr class="section"><td>Subsidies</td><td></td></tr>
-  {% for s in bill.subsidies %}<tr><td>{{ s.name }}</td><td class="amt">{{ money(s.amount) }}</td></tr>{% endfor %}
+  {% for s in bill.subsidies %}<tr><td>{{ s.name }}</td><td class="amt">{{ '(%s)' % money(s.amount) }}</td></tr>{% endfor %}
   <tr><td>Net payable before Medisave</td><td class="amt">{{ money(bill.net_payable_before_medisave) }}</td></tr>
   <tr><td>Amount that can be paid with Medisave</td><td class="amt">{{ money(bill.medisave_payable_amount) }}</td></tr>
   <tr><td>Net Payable if using Medisave</td><td class="amt">{{ money(bill.net_payable_using_medisave) }}</td></tr>

@@ -4,7 +4,7 @@
 {% if visits %}
 <ul>
   {% for v in visits %}
-  <li><a href="{{ url_for('main.visit_detail', visit_id=v.id) }}">{{ v.visit_date }} &ndash; {{ v.patient_name }}</a></li>
+  <li><a href="{{ url_for('main.visit_detail', visit_id=v.id) }}">{{ v.visit_datetime }} &ndash; {{ v.patient_name }}</a></li>
   {% endfor %}
 </ul>
 {% else %}
