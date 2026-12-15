@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% macro select(name, options, selected) %}
+<select name="{{ name }}" required>
+  {% for value, text in options %}<option value="{{ value }}" {{ 'selected' if value == selected }}>{{ text }}</option>{% endfor %}
+</select>
+{% endmacro %}
+{% macro service_row(i, s) %}
+<div class="row service-row">
+  <label>Type {{ select('services-%s-type' % i, service_type_options, s.get('type')) }}</label>
+  <label>Price <input type="number" step="any" name="services-{{ i }}-price" value="{{ s.get('price', 22) }}" required></label>
+  <button type="button" class="btn remove-row">Remove</button>
+</div>
+{% endmacro %}
+{% macro medication_row(i, m) %}
+<div class="row medication-row">
+  <label>Name <input type="text" name="medications-{{ i }}-name" value="{{ m.get('name', '') }}" required></label>
+  <label><input type="checkbox" name="medications-{{ i }}-in_hsg_list" {{ 'checked' if m.get('in_hsg_list') }}> Is in Healthier SG Medication List</label>
+  <label>SDL / MAF {{ select('medications-%s-sdl_maf' % i, sdl_maf_options, m.get('sdl_maf')) }}</label>
+  <label>Price <input type="number" step="any" name="medications-{{ i }}-price" value="{{ m.get('price', 10) }}" required></label>
+  <button type="button" class="btn remove-row">Remove</button>
+</div>
+{% endmacro %}
+{% block content %}
+<h1>New visit</h1>
+{% if errors %}<div class="errors"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" action="{{ url_for('main.create_visit') }}">
+  <fieldset><legend>Patient details</legend>
+    <label>Patient Name <input type="text" name="patient_name" value="{{ values.get('patient_name', '') }}" required></label>
+    <label>Patient Date of Birth <input type="date" name="patient_dob" value="{{ values.get('patient_dob', '') }}" required></label>
+    <label>Patient Sex {{ select('patient_sex', sex_options, values.get('patient_sex')) }}</label>
+    <label>Patient CHAS Tier {{ select('patient_chas_tier', chas_options, values.get('patient_chas_tier')) }}</label>
+    <label>Patient HSG enroled in clinic {{ select('patient_hsg_enroled', yes_no_options, values.get('patient_hsg_enroled')) }}</label>
+    <label>Patient Remaining Medisave non-complex this year <input type="number" step="any" name="patient_remaining_medisave_non_complex_this_year" value="{{ values.get('patient_remaining_medisave_non_complex_this_year', 500) }}" required></label>
+    <label>Patient Remaining Medisave complex this year <input type="number" step="any" name="patient_remaining_medisave_complex_this_year" value="{{ values.get('patient_remaining_medisave_complex_this_year', 700) }}" required></label>
+    <label>Patient Remaining Flexi-Medisave this year <input type="number" step="any" name="patient_remaining_flexi_medisave_this_year" value="{{ values.get('patient_remaining_flexi_medisave_this_year', 400) }}" required></label>
+    <label>Patient Remaining CHAS subsidy this year <input type="number" step="any" name="patient_remaining_chas_subsidy_this_year" value="{{ values.get('patient_remaining_chas_subsidy_this_year', '') }}" required></label>
+    <label>Patient Remaining HSG subsidy this year <input type="number" step="any" name="patient_remaining_hsg_subsidy_this_year" value="{{ values.get('patient_remaining_hsg_subsidy_this_year', '') }}" required></label>
+  </fieldset>
+
+  <fieldset><legend>Visit details</legend>
+    <h3>Services</h3>
+    <div id="services">{% for s in services %}{{ service_row(loop.index0, s) }}{% endfor %}</div>
+    <button type="button" class="btn" id="add-service">Add service</button>
+
+    <h3>Medications</h3>
+    <div id="medications">{% for m in medications %}{{ medication_row(loop.index0, m) }}{% endfor %}</div>
+    <button type="button" class="btn" id="add-medication">Add medication</button>
+
+    <label>Visit date <input type="date" name="visit_date" value="{{ values.get('visit_date', '') }}" required></label>
+    <label>GST rate as of visit (%) <input type="number" step="any" name="gst_rate_as_of_visit" value="{{ values.get('gst_rate_as_of_visit', 9) }}" required></label>
+  </fieldset>
+
+  <button type="submit" class="btn">Submit</button>
+  <a href="{{ url_for('main.home') }}">Cancel</a>
+</form>
+
+<template id="service-template">{{ service_row('__INDEX__', {}) }}</template>
+<template id="medication-template">{{ medication_row('__INDEX__', {}) }}</template>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='visit_form.js') }}"></script>{% endblock %}

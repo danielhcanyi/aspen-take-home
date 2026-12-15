@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Visits</h1>
+{% if visits %}
+<ul>
+  {% for v in visits %}
+  <li><a href="{{ url_for('main.visit_detail', visit_id=v.id) }}">{{ v.visit_date }} &ndash; {{ v.patient_name }}</a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No visits yet.</p>
+{% endif %}
+<p><a class="btn" href="{{ url_for('main.new_visit') }}">Add new visit</a></p>
+{% endblock %}

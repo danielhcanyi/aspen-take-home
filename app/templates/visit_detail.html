@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% macro money(v) %}{{ '%.2f' % v }}{% endmacro %}
+{% block content %}
+<p><a href="{{ url_for('main.home') }}">&larr; Back to visits</a></p>
+<h1>Visit #{{ visit.id }}</h1>
+
+<h2>Patient details</h2>
+<table>
+  <tr><td>Name</td><td>{{ visit.patient_name }}</td></tr>
+  <tr><td>Date of birth</td><td>{{ visit.patient_dob }}</td></tr>
+  <tr><td>Sex</td><td>{{ visit.patient_sex | label('sex') }}</td></tr>
+  <tr><td>CHAS tier</td><td>{{ visit.patient_chas_tier | label('chas') }}</td></tr>
+  <tr><td>HSG enroled in clinic</td><td>{{ 'Yes' if visit.patient_hsg_enroled else 'No' }}</td></tr>
+  <tr><td>Remaining Medisave non-complex this year</td><td>{{ visit.patient_remaining_medisave_non_complex_this_year }}</td></tr>
+  <tr><td>Remaining Medisave complex this year</td><td>{{ visit.patient_remaining_medisave_complex_this_year }}</td></tr>
+  <tr><td>Remaining Flexi-Medisave this year</td><td>{{ visit.patient_remaining_flexi_medisave_this_year }}</td></tr>
+  <tr><td>Remaining CHAS subsidy this year</td><td>{{ visit.patient_remaining_chas_subsidy_this_year }}</td></tr>
+  <tr><td>Remaining HSG subsidy this year</td><td>{{ visit.patient_remaining_hsg_subsidy_this_year }}</td></tr>
+</table>
+
+<h2>Visit details</h2>
+<table>
+  <tr><td>Visit date</td><td>{{ visit.visit_date }}</td></tr>
+  <tr><td>GST rate as of visit</td><td>{{ visit.gst_rate_as_of_visit }}</td></tr>
+</table>
+<h3>Services</h3>
+<table>
+  <tr><th>Type</th><th>Price</th></tr>
+  {% for s in services %}<tr><td>{{ s.service_type | label('service_type') }}</td><td>{{ s.service_price }}</td></tr>{% endfor %}
+</table>
+<h3>Medications</h3>
+{% if medications %}
+<table>
+  <tr><th>Name</th><th>In Healthier SG Medication List</th><th>SDL / MAF</th><th>Price</th></tr>
+  {% for m in medications %}
+  <tr><td>{{ m.medication_name }}</td><td>{{ 'Yes' if m.medication_is_in_healthier_sg_medication_list else 'No' }}</td><td>{{ m.medication_sdl_maf | label('sdl_maf') }}</td><td>{{ m.medication_price }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>None.</p>{% endif %}
+
+<h2>Bill</h2>
+<table>
+  <tr><td>Non-CDMP Consultation, investigation, other services</td><td class="amt">{{ money(bill.non_cdmp_fee_1) }}</td></tr>
+  <tr><td>Non-CDMP Consultation, investigation, other services</td><td class="amt">{{ money(bill.non_cdmp_fee_2) }}</td></tr>
+  <tr class="section"><td>Medications on Healthier SG Medication SDL Subsidy List</td><td></td></tr>
+  {% for m in bill.healthier_sg_medications %}<tr><td>{{ m.name }}</td><td class="amt">{{ money(m.price) }}</td></tr>{% endfor %}
+  <tr class="section"><td>Medications not on Healthier SG Medication SDL Subsidy List</td><td></td></tr>
+  {% for m in bill.other_medications %}<tr><td>{{ m.name }}</td><td class="amt">{{ money(m.price) }}</td></tr>{% endfor %}
+  <tr><td>Total Bill (after GST)</td><td class="amt">{{ money(bill.total_bill_after_gst) }}</td></tr>
+  <tr class="section"><td>Subsidies</td><td></td></tr>
+  {% for s in bill.subsidies %}<tr><td>{{ s.name }}</td><td class="amt">{{ money(s.amount) }}</td></tr>{% endfor %}
+  <tr><td>Net payable before Medisave</td><td class="amt">{{ money(bill.net_payable_before_medisave) }}</td></tr>
+  <tr><td>Amount that can be paid with Medisave</td><td class="amt">{{ money(bill.medisave_payable_amount) }}</td></tr>
+  <tr><td>Net Payable if using Medisave</td><td class="amt">{{ money(bill.net_payable_using_medisave) }}</td></tr>
+  <tr><td>Net Payable if not using Medisave</td><td class="amt">{{ money(bill.net_payable_not_using_medisave) }}</td></tr>
+</table>
+{% endblock %}
