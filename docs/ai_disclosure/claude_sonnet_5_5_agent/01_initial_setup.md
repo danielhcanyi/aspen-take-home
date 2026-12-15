@@ -43,7 +43,10 @@ build a flask + sqlite standalone docker-hosted project:
             * Next row: 'Total Bill (after GST)' | amount from backend
             * Next row: 'Subsidies' | empty column
             * one row per subsidy item, name and amount coming from the backend
-            * Next row: 'Net payable' | amount from backend
+            * Next row: 'Net payable before Medisave' | amount from backend
+            * Next row: 'Amount that can be paid with Medisave' | amount from backend
+            * Next row: 'Net Payable if using Medisave' | amount from backend
+            * Next row: 'Net Payable if not using Medisave' | amount from backend
        
 * the full stack lives in a single container 
 * an sqlite file is mounted on the container and sits on the host somewhere in the repo's directory but is ignored
