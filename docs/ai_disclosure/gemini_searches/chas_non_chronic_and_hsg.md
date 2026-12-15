@@ -40,3 +40,30 @@ How Single-Visit Claims Work
 More details on single-visit rules are available on the CHAS FAQ and Healthier SG Chronic Tier pages.
 If you share your CHAS/PG/MG card tier and roughly how many chronic conditions or medications you manage, I can help estimate whether the Healthier SG Chronic Tier or standard CHAS Chronic Tier would save you more on a combined visit.
 
+# Question 3
+
+if your visit treats both a common illness and a chronic illness, can you stack 2 chas subsidies? how would that look like? if you cannot stack them, which subsidy would you be eligible for?
+
+## Answer
+
+No, you cannot stack two CHAS subsidies (an acute/common-illness subsidy and a chronic subsidy) on the same GP visit. Under CHAS rules, a clinic can only submit either 1 acute claim or 1 chronic claim per patient on the same visit date—never both.
+If your consultation treats both a common illness and a chronic condition, you are eligible for the CHAS Chronic subsidy (specifically the CHAS Chronic Tier or, if you are at your enrolled Healthier SG clinic, the Healthier SG Chronic Tier).
+
+Why Stacking Isn't Allowed & Which One Applies
+
+• One Claim Per Visit Date. CHAS claim rules strictly prevent clinics from splitting a single consultation into separate acute and chronic bills or submitting two CHAS claims for the same day.
+• Chronic Claim Takes Priority. Because a chronic claim has a much higher per-visit subsidy cap (ranging from $28 to $135+ depending on card tier and condition complexity, compared to $10–$28.50 for common illnesses) and covers consultation fees alongside medications, the clinic processes the entire visit as a chronic claim.
+• What Happens to Your Common Illness Medications. Under a chronic claim, your consultation fee, chronic medications, and acute medications for that visit are bundled together on one bill. The per-visit CHAS chronic dollar cap offsets the overall eligible bill (excluding non-claimable items like supplements), rather than applying a separate acute subsidy.
+• Simple vs. Complex Chronic Tier. If the doctor only manages one chronic condition during that visit (without complications), you receive the Simple Chronic per-visit cap. Treating a common illness alongside one chronic condition does not bump you into the "Complex" tier—Complex only applies if two or more chronic conditions (or one with complications) are managed.
+
+Example: How the Bill Looks (CHAS Blue, 1 Chronic Condition + Flu)
+
+Suppose you hold a CHAS Blue card (Simple Chronic limit: up to $80 per visit) and see your GP for hypertension plus a fever/cough:
+• Consultation fee: $35
+• Hypertension medication (1 month): $40
+• Fever & cough medication: $25
+• Total Bill: $100
+• CHAS Subsidy Applied: -$80 (1 Simple Chronic claim applied to the total bill; no extra -$18.50 acute subsidy)
+• Out-of-Pocket Balance: $20 (which can also be paid using MediSave under CDMP rules)
+If you'd like, let me know your CHAS/PG/MG card colour and whether you're visiting an enrolled Healthier SG clinic, and I can share the exact per-visit and annual subsidy caps that apply to your visit.
+

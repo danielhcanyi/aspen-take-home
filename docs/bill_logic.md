@@ -9,6 +9,7 @@ Categorize the services and medications becasue each component can have differen
 
 # 3. Calculate Subsidies from CHAS
 - Find the subsidy rates for PG / MG / None X the chronic / cdmp categorisation
+- can only claim acute OR chronic subsidies, not both
 - Cap at the visit and annual limits
 
 # 4. Calculate Subsidies from HSG
