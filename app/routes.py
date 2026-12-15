@@ -118,7 +118,10 @@ def create_visit():
         ("patient_remaining_medisave_complex_this_year", "Remaining Medisave complex"),
         ("patient_remaining_flexi_medisave_this_year", "Remaining Flexi-Medisave"),
         ("patient_remaining_chas_subsidy_this_year", "Remaining CHAS subsidy"),
-        ("patient_remaining_hsg_subsidy_this_year", "Remaining HSG subsidy"),
+        (
+            "patient_remaining_hsg_subsidy_svc_other_meds_this_year",
+            "Remaining HSG Subsidy for services and other medications",
+        ),
         ("gst_rate_as_of_visit", "GST rate"),
     ]:
         visit[field] = _num(f.get(field), label, errors)
