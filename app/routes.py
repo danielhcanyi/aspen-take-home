@@ -14,8 +14,11 @@ YES_NO_OPTIONS = [("yes", "Yes"), ("no", "No")]
 SERVICE_TYPE_OPTIONS = [
     ("vaccination", "Vaccination"),
     ("consultation_acute", "Consultation, acute"),
-    ("consultation_chronic_non_cdmp", "Consultation, chronic Non-CDMP"),
-    ("consultation_chronic_cdmp", "Consultation, chronic CDMP"),
+    ("consultation_chronic", "Consultation, chronic"),
+    (
+        "consultation_complication_from_chronic_condition",
+        "Consultation, complication from chronic condition",
+    ),
 ]
 SDL_MAF_OPTIONS = [("sdl", "SDL"), ("maf", "MAF"), ("neither", "Neither")]
 

@@ -24,7 +24,7 @@ def form(**overrides):
         "patient_remaining_hsg_subsidy_svc_other_meds_this_year": "200",
         "visit_date": "2026-01-15",
         "gst_rate_as_of_visit": "9",
-        "services-0-type": "consultation_chronic_cdmp",
+        "services-0-type": "consultation_chronic",
         "services-0-price": "22",
         "medications-0-name": "Metformin",
         "medications-0-in_hsg_list": "on",
