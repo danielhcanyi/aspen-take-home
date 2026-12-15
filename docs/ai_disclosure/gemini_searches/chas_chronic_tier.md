@@ -173,3 +173,76 @@ Missing dental fee breakdown
 Clear and helpful
 • Did this answer your specific situation?Needed MediSave co-payment rules
 
+# Question 6
+
+for the HSG chronic tier, if someone is in the merdeka generation, would their medications be subsidized up to 81.25% regardless of whether they are on the standard drug list? do they have to be on any drug list at all?
+
+## Answer
+
+No—the 81.25% percentage subsidy does not apply to all medications. To receive the 81.25% discount under the Healthier SG Chronic Tier, the medication must be on the official Healthier SG Medication List (a whitelist of common polyclinic-comparable chronic drugs). Furthermore, if the drug falls under the Medication Assistance Fund (MAF) rather than the Standard Drug List (SDL), only Merdeka Generation seniors who also hold a CHAS Blue or Orange card qualify for the 81.25% subsidy.
+
+1. How Drug Lists Determine Merdeka Generation Subsidies
+
+Medications prescribed at your enrolled Healthier SG GP clinic fall into three buckets for Merdeka Generation (MG) seniors:
+
+Medication Category	MG-Blue or MG-Orange	MG-Green or MG Card Only
+On Healthier SG Medication List (SDL) (Standard Drug List — e.g., Metformin, Amlodipine, Atorvastatin)	81.25% subsidy (no dollar cap)	81.25% subsidy (no dollar cap)
+On Healthier SG Medication List (MAF) (Medication Assistance Fund — selected higher-cost drugs on the list)	81.25% subsidy (no dollar cap)	0% percentage subsidy (falls into the "Other Medications" dollar-cap pool below)
+Not on Healthier SG Medication List (e.g., branded equivalents or non-whitelisted drugs)	No percentage subsidy (covered only by the dollar-capped pool below)	No percentage subsidy (covered only by the dollar-capped pool below)
+
+
+2. What Happens to Medications Not Eligible for 81.25%?
+
+If a prescribed chronic medication is not on the Healthier SG Medication List (or is an MAF drug for an MG-Green / MG-only holder), it is grouped together with your consultation and lab test fees under the separate dollar-capped subsidy pool:
+• Simple Chronic Condition. Up to $85 per visit, capped at $230 per year.
+• Complex Chronic Conditions. Up to $130 per visit, capped at $350 per year.
+• Brand Substitution. Because the Healthier SG Medication List covers generic/polyclinic-equivalent formulations rather than specific commercial brands, you can ask your enrolled family doctor whether an equivalent medication on the whitelist is clinically suitable for you.
+If you'd like, let me know:
+• The specific medication name(s) you're taking
+• Whether the senior holds a CHAS Blue/Orange card alongside their Merdeka Generation card
+I can check whether those drugs are on the Healthier SG Medication List and whether they fall under SDL or MAF.
+
+# Question 7
+
+draw a vend diagram of the medications in HSG list, SDL and MAF
+
+## Answer
+
+The Healthier SG (HSG) Medication List is a strict subset drawn from Singapore's two national subsidised drug lists—the Standard Drug List (SDL) and the Medication Assistance Fund (MAF).
+
+Key Set Relationships in the Diagram
+
+• SDL and MAF do not overlap (Disjoint Sets). Under the Ministry of Health's List of Subsidised Drugs, every subsidised medication is classified under either SDL (common, essential medications) or MAF (higher-cost, clinically-proven medications for specific indications), never both.
+• The HSG Medication List sits completely inside SDL ∪ MAF. Every drug on the Healthier SG Medication List belongs to either the SDL or MAF category—there are no non-subsidised or uncategorised drugs inside the HSG percentage-subsidy whitelist.
+• Intersection 1 (HSG ∩ SDL). Contains common polyclinic-comparable chronic medications (e.g., Metformin, Amlodipine, Atorvastatin, Losartan). All CHAS (Green/Orange/Blue), MG, and PG cardholders receive percentage-based subsidies (50% to 87.5%) here.
+• Intersection 2 (HSG ∩ MAF). Contains selected higher-cost chronic medications included on the GP whitelist. Percentage-based subsidies (75% to 87.5%) apply only to CHAS Blue/Orange cardholders (including MG-Blue/Orange and PG-Blue/Orange).
+• Outer Regions (SDL Only & MAF Only). Represent subsidised drugs available at public polyclinics, hospitals, or specialist outpatient clinics (e.g., cancer drugs, inpatient injections, or specialist-only prescriptions) that are not part of the primary-care Healthier SG GP whitelist.
+
+
+# Question 8
+
+expand the 
+Medication Category	MG-Blue or MG-Orange	MG-Green or MG Card Only
+table with PG and those without MG / PG
+
+and
+
+Format both expanded tables into a copy-pasteable Markdown code block for your .md file
+
+## Answer
+
+### 1. Percentage-Based Medication Subsidies (No Dollar Cap)
+
+| Medication Category | PG-Blue or PG-Orange | PG-Green or PG Card Only | MG-Blue or MG-Orange | MG-Green or MG Card Only | CHAS Blue or CHAS Orange (No MG/PG) | CHAS Green (No MG/PG) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **On HSG List (SDL)** *(Standard Drug List)* | **87.5% subsidy** | **87.5% subsidy** | **81.25% subsidy** | **81.25% subsidy** | **75% subsidy** | **50% subsidy** |
+| **On HSG List (MAF)** *(Medication Assistance Fund)* | **87.5% subsidy** | **0%** *(dollar-capped pool)* | **81.25% subsidy** | **0%** *(dollar-capped pool)* | **75% subsidy** | **0%** *(dollar-capped pool)* |
+| **Not on HSG List** *(non-whitelisted drugs)* | **0%** *(dollar-capped pool)* | **0%** *(dollar-capped pool)* | **0%** *(dollar-capped pool)* | **0%** *(dollar-capped pool)* | **0%** *(dollar-capped pool)* | **0%** *(dollar-capped pool)* |
+
+### 2. Companion Dollar-Capped Pool (Consultations, Tests & Other Medications)
+
+| Visit Type | Pioneer Generation (All) | Merdeka Generation (All) | CHAS Blue | CHAS Orange | CHAS Green |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Simple** *(1 chronic condition)* | Up to **$90/visit** ($240/year) | Up to **$85/visit** ($230/year) | Up to **$80/visit** ($210/year) | Up to **$50/visit** ($130/year) | Up to **$28/visit** ($80/year) |
+| **Complex** *(2+ conditions, or with complications)* | Up to **$135/visit** ($360/year) | Up to **$130/visit** ($350/year) | Up to **$125/visit** ($330/year) | Up to **$80/visit** ($210/year) | Up to **$40/visit** ($110/year) |
+

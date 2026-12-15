@@ -28,6 +28,8 @@ build a flask + sqlite standalone docker-hosted project:
                 * Each medication item has:
                     * Name (text)
                     * Is in Healthier SG Medication List (checkbox)
+                    * SDL / MAF: SDL | MAF | Neither (dropmenu)
+                        * Validation error if is in Healthier SG Medication List but in neither of SDL or MAF
                     * Price (numeric, default 10)
             * Visit date (date select)
             * GST rate as of visit (numeric, default 9)
@@ -36,9 +38,9 @@ build a flask + sqlite standalone docker-hosted project:
         * also contains an N rows X 2 cols table for displaying the computation of medical fees
             * First row: 'Non-CDMP Consultation, investigation, other services' | fee from backend
             * Second row: 'Non-CDMP Consultation, investigation, other services' | fee from backend
-            * Third row: 'Medications on Healthier SG Medication List' | empty column
+            * Third row: 'Medications on Healthier SG Medication SDL Subsidy List' | empty column
             * one row per healthier-sg-medication item, name and price coming from the backend
-            * Next row: 'Medications not on Healthier SG Medication List' | empty column
+            * Next row: 'Medications not on Healthier SG Medication SDL Subsidy List' | empty column
             * one row per non-healthier-sg-medication item, name and price coming from the backend
             * Next row: 'Total Bill (after GST)' | amount from backend
             * Next row: 'Subsidies' | empty column
@@ -73,6 +75,66 @@ build a flask + sqlite standalone docker-hosted project:
             * `visit_id` (foreign key to fct_visit)
             * `medication_name` (text)
             * `medication_is_in_healthier_sg_medication_list` (boolean)
+            * `medication_sdl_maf` (text)
 * include pytest infrastructure in the container, and the command to run all tests
 
 Also please advise on how i may deploy an instance of this online for free, and provide instructions for development and testing
+
+# Response
+
+Plan matches the request; approving.
+
+
+
+
+
+
+
+Session planFlask visit scaffoldApproved
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Copilot said: I approved the session's plan, and it's now building in autopilot. The plan keeps docs/ untouched, uses the gitignored bind-mounted…
+
+I approved the session's plan, and it's now building in autopilot. The plan keeps `docs/` untouched, uses the gitignored bind-mounted `data/` folder for the SQLite file, and has three minimal tests. I'll report back when it finishes.
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Copilot said: The scaffold is committed locally on branch danielhcanyi-flask-visit-scaffold (commit 8284da1), with no PR opened. All 3 tests pass via ./run_tests.sh…
+
+The scaffold is committed locally on branch `danielhcanyi-flask-visit-scaffold` (commit 8284da1), with no PR opened. All 3 tests pass via `./run_tests.sh` in Docker. `./run.sh` serves the site (HTTP 200) and creates `data/app.db`. The README covers development, testing and free hosting (Render, Fly.io, PythonAnywhere).
+
+
+- **Tables:** created when the app starts inside the container, not by `run.sh`.
+- **Bill rows:** the first two rows share the same label, as you wrote them. That looks like a typo you may want to fix.
+- **Dummy bill:** it lives in `compute_bill()` in `app/bill.py`, ready for your logic.
+- **Dropdown values:** snake_case, e.g. `m`/`f`, `blue`/`orange`/`green`/`none`, `yes`/`no`, `consultation_chronic_non_cdmp`, `sdl`/`maf`/`neither`.
+- **Schema additions:** `medication_price` on `fct_visit_medication`, plus an `id` primary key on each table.
