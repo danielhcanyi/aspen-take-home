@@ -22,7 +22,7 @@ def form(**overrides):
         "patient_remaining_flexi_medisave_this_year": "400",
         "patient_remaining_chas_subsidy_this_year": "300",
         "patient_remaining_hsg_subsidy_svc_other_meds_this_year": "200",
-        "visit_date": "2026-01-15",
+        "visit_datetime": "2026-01-15T10:30",
         "gst_rate_as_of_visit": "9",
         "services-0-type": "consultation_chronic",
         "services-0-price": "22",
@@ -66,3 +66,28 @@ def test_detail_page_renders_dummy_bill(client):
     assert b"Total Bill (after GST)" in resp.data
     assert b"Metformin" in resp.data
     assert client.get("/visits/999").status_code == 404
+
+
+def test_bill_is_computed_and_saved_on_submit(client):
+    client.post(
+        "/visits",
+        data=form(
+            patient_dob="1955-06-01",
+            patient_hsg_enroled="no",
+            patient_chas_tier="blue",
+            **{"medications-0-in_hsg_list": "off"},
+        ),
+    )
+    from app.db import get_db
+
+    with client.application.app_context():
+        bill = get_db().execute("SELECT * FROM fct_bill").fetchone()
+    assert bill["generation_card"] == "MG"
+    assert bill["visit_has_chronic"] and not bill["visit_is_complex_chronic"]
+    assert bill["total_bill_after_gst"] == pytest.approx(32 * 1.09)
+    assert bill["chas_subsidy_used_in_bill"] == pytest.approx(22 * 1.09)
+    net = 32 * 1.09 - 22 * 1.09
+    assert bill["claimable_medisave"] == pytest.approx(0.85 * net)
+
+    page = client.get("/visits/1").data
+    assert b"CHAS Subsidy" in page and b"(23.98)" in page

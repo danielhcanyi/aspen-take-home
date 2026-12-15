@@ -46,7 +46,7 @@
     <div id="medications">{% for m in medications %}{{ medication_row(loop.index0, m) }}{% endfor %}</div>
     <button type="button" class="btn" id="add-medication">Add medication</button>
 
-    <label>Visit date <input type="date" name="visit_date" value="{{ values.get('visit_date', '') }}" required></label>
+    <label>Visit date and time <input type="datetime-local" name="visit_datetime" value="{{ values.get('visit_datetime', '') }}" required></label>
     <label>GST rate as of visit (%) <input type="number" step="any" name="gst_rate_as_of_visit" value="{{ values.get('gst_rate_as_of_visit', 9) }}" required></label>
   </fieldset>
 
